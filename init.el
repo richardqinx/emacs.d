@@ -113,8 +113,7 @@
 ;; Language modules
 ;; ------------------------------------------------------------
 
-(require 'init-c)
-(require 'init-cpp)
+(require 'init-cc)
 (require 'init-python)
 (require 'init-verilog)
 (require 'init-cmake)
@@ -143,6 +142,7 @@
 (require 'init-help)
 ;;; (require 'init-ai)
 (require 'init-elfeed)
+(require 'init-mail)
 
 
 ;; ------------------------------------------------------------

@@ -36,9 +36,16 @@
 ;; Remote file access
 ;; ------------------------------------------------------------
 
+(defun my/tramp-find-file ()
+  "Open a remote file using TRAMP with the default method prefix."
+  (interactive)
+  (require 'tramp)
+  (let ((prefix (format "/%s:" tramp-default-method)))
+    (find-file (read-file-name "Remote file: " prefix))))
+
 (define-key my/tools-map
             (kbd "r")
-            #'find-file)
+            #'my/tramp-find-file)
 
 
 (provide 'init-tramp)

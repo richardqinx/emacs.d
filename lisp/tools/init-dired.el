@@ -49,17 +49,28 @@
   ;; Ask for confirmation before recursive deletion.
   (dired-recursive-deletes 'top)
 
+  ;; Reuse the current Dired buffer when entering another directory.
+  (dired-kill-when-opening-new-dired-buffer t)
+
   :hook
   (dired-mode . dired-hide-details-mode))
 
 
 ;; ------------------------------------------------------------
-;; Dired-X
+;; Dired-X & WDired
 ;; ------------------------------------------------------------
 
 (use-package dired-x
   :ensure nil
   :after dired)
+
+(use-package wdired
+  :ensure nil
+  :after dired
+
+  :custom
+  ;; Allow changing file permissions in writable Dired mode.
+  (wdired-allow-to-change-permissions t))
 
 
 ;; ------------------------------------------------------------
