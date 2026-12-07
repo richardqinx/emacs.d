@@ -19,15 +19,20 @@
 ;; ------------------------------------------------------------
 
 (defun my/python-use-project-venv ()
-  "Use a nearby .venv Python interpreter when available."
+  "Use a nearby .venv Python interpreter and tools when available."
   (when-let* ((root
                (locate-dominating-file
                 default-directory ".venv"))
+              (venv-bin
+               (expand-file-name ".venv/bin" root))
               (python
-               (expand-file-name
-                ".venv/bin/python" root)))
+               (expand-file-name "python" venv-bin)))
     (when (file-executable-p python)
-      (setq-local python-shell-interpreter python))))
+      (setq-local python-shell-interpreter python)
+      (setq-local exec-path (cons venv-bin exec-path))
+      (setq-local process-environment
+                  (cons (concat "PATH=" venv-bin ":" (getenv "PATH"))
+                        process-environment)))))
 
 
 ;; ------------------------------------------------------------
