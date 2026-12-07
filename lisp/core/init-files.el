@@ -74,6 +74,21 @@
        my/auto-save-list-directory))
 
 
+;; ------------------------------------------------------------
+;; Auto-revert
+;; ------------------------------------------------------------
+
+(use-package autorevert
+  :ensure nil
+
+  :custom
+  ;; Also refresh Dired and other non-file buffers automatically.
+  (global-auto-revert-non-file-buffers t)
+
+  :init
+  (global-auto-revert-mode 1))
+
+
 (provide 'init-files)
 
 ;;; init-files.el ends here

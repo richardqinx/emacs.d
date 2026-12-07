@@ -63,9 +63,20 @@
             (kbd "w")
             #'whitespace-mode)
 
-(define-key my/command-map
-            (kbd "e")
-            #'eval-buffer)
+
+;; ------------------------------------------------------------
+;; Which-Key
+;; ------------------------------------------------------------
+
+(use-package which-key
+  :ensure nil
+
+  :custom
+  ;; Delay before displaying available keybindings.
+  (which-key-idle-delay 0.5)
+
+  :init
+  (which-key-mode 1))
 
 
 (provide 'init-keybindings)
