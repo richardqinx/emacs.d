@@ -143,6 +143,7 @@
 ;;; (require 'init-ai)
 (require 'init-elfeed)
 (require 'init-mail)
+(require 'init-gnus)
 
 
 ;; ------------------------------------------------------------
