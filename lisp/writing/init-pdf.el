@@ -19,10 +19,11 @@
 
 (use-package pdf-tools
   :ensure t
-  :demand t
+  :mode ("\\.pdf\\'" . pdf-view-mode)
+  :magic ("%PDF" . pdf-view-mode)
 
   :config
-  ;; Initialize PDF support on demand.
+  ;; Initialize PDF support when opening a PDF.
   (pdf-loader-install))
 
 

@@ -41,6 +41,7 @@
 
 (use-package org
   :ensure nil
+  :defer t
 
   :custom
   ;; Personal Org directory.

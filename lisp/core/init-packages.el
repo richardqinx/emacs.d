@@ -44,8 +44,8 @@
 
 (require 'use-package)
 
-;; Enable package loading diagnostics.
-(setq use-package-verbose t)
+;; Enable package loading diagnostics only when debugging init.
+(setq use-package-verbose init-file-debug)
 
 (provide 'init-packages)
 
