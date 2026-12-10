@@ -130,6 +130,7 @@
 (require 'init-markdown)
 (require 'init-pdf)
 (require 'init-notes)
+(require 'init-po)
 
 
 ;; ------------------------------------------------------------
